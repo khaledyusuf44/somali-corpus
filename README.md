@@ -19,16 +19,21 @@ Aggregates three public Somali sources (HPLT v2, CC100, Somali Wikipedia) and pa
 
 | | |
 |---|---:|
-| Input (raw aggregated) | 1,372,052 docs · ~588M tokens |
-| **Output (SomaliWeb v1)** | **819,322 docs · ~303M tokens** |
-| Pipeline retention | 59.7% (40.3% removed as duplicate / short / non-Somali / low-quality) |
+| Input (raw aggregated) | 1,372,052 docs · ~588M approx. tokens |
+| **Output (SomaliWeb v1)** | **819,322 docs · ~303M approx. tokens** |
+| Document retention | 59.7% of documents (40.3% removed as duplicate / short / non-Somali / low-quality) |
+| Approx.-token retention | ~51.5% |
+
+Token figures are **approximate: whitespace words × 1.3**, not tokenizer counts. See [`DATA_NOTES.md`](DATA_NOTES.md) for counts, licence terms per source, known test-set overlap, and corrections.
 
 | Finding | Number |
 |---|---|
 | HPLT v2 byte-exact duplicates caught | **17.3% of HPLT input** |
 | HPLT v2 docs with mojibake fixable by ftfy | **56.1% of HPLT input** |
 | langdetect vs GlotLID v3 on Somali (F1) | 0.884 vs 0.829 (langdetect wins) |
-| SomaliWeb v1 tokenizer vs GPT-4 `cl100k_base` on FLORES-200 Somali | **40.2% lower fertility** |
+| SomaliWeb v1 tokenizer vs GPT-4 `cl100k_base` on FLORES-200 Somali | **40.2% lower fertility** (from Somali-specific tokenizer training; an HPLT-raw tokenizer scores the same, 1.537 vs 1.538) |
+
+> **Contamination warning.** An external check reports that roughly half of the XL-Sum Somali test articles and a quarter of the MasakhaNEWS Somali test articles appear in SomaliWeb v1, mostly via HPLT v2. Verification is in progress. Do not evaluate models trained on this corpus on those test splits without removing the overlap. Details in [`DATA_NOTES.md`](DATA_NOTES.md#5-overlap-with-public-test-sets-contamination).
 
 ## Repository layout
 
@@ -58,7 +63,7 @@ somali-corpus/
 │   └── 06_structure_release.py   ← shuffle/split + tokenizer + fertility eval
 ├── phase0_scripts/               ← context-phase one-offs (reproducibility)
 │   ├── fetch_wikipedia_so.py     │
-│   ├── lid_benchmark.py          │
+│   ├── lid_benchmark.py          │ reads benchmarks/lid/multilingual_samples.csv
 │   ├── download_baselines.py     │ historical (OSCAR/MADLAD attempts)
 │   ├── convert_cc100.py          │
 │   ├── convert_hplt.py           │
@@ -142,7 +147,14 @@ tok = Tokenizer.from_file("tokenizer_somaliweb.json")
 ## License
 
 Pipeline code: MIT.
-Produced corpus: CC-BY-SA 4.0 (inherits Somali Wikipedia's license; see dataset card for source-by-source detail).
+
+Produced corpus: CC-BY-SA 4.0 applies to this project's contribution (cleaning, filtering, packaging) and to the Somali Wikipedia portion. The author does not own or relicense the underlying web text:
+
+- HPLT v2 (71% of docs): packaging CC0; HPLT does not claim ownership of the text.
+- CC100 (28% of docs): use of the content is subject to the Common Crawl Terms of Use.
+- Somali Wikipedia (0.45% of docs): CC BY-SA 4.0.
+
+Full source-by-source detail and takedown contact: [`DATA_NOTES.md`](DATA_NOTES.md#4-licence-terms-by-source).
 
 ## Citation
 
