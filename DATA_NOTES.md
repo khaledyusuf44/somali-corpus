@@ -67,4 +67,4 @@ Until this is resolved, **do not evaluate a model trained on SomaliWeb v1 on the
 
 ## 6. LID test set
 
-The 200-row LID test set was not public in v1.0.0. The script loaded it from a separate, unpublished repository. It is being added at `benchmarks/lid/multilingual_samples.csv`. See `benchmarks/lid/README.md`.
+The 200-row LID test set was not public in v1.0.0. The script loaded it from a separate, unpublished repository. It is now published at `benchmarks/lid/multilingual_samples.csv` (added 2 December 2026). See `benchmarks/lid/README.md`.
