@@ -24,13 +24,13 @@
 
 | Tokenizer | Training corpus | Vocab | Tokens | Words | **Fertility ↓** |
 |---|---|---:|---:|---:|---:|
-| **SomaliWeb-v1** (ours) | 350M tokens (cleaned + dedup + quality-filtered) | 16K | 35,867 | 23,322 | **1.538** |
+| **SomaliWeb-v1** (ours) | ~288M approx. tokens (train split; cleaned + dedup + quality-filtered) — corrected from "350M", see DATA_NOTES.md | 16K | 35,867 | 23,322 | **1.538** |
 | HPLT-raw | 505M tokens (raw HPLT v2 `som_Latn`) | 16K | 35,854 | 23,322 | 1.537 |
 | GPT-4 `cl100k_base` | proprietary, mostly English | 100K | 60,010 | 23,322 | 2.573 |
 
 ### Key findings
 
-1. **SomaliWeb-v1 matches HPLT-raw fertility at 30% smaller training set.** The tokenizer trained on our cleaned + filtered corpus achieves 1.538 tokens/word, vs HPLT-raw's 1.537 on a 40% larger training corpus. Data-efficiency gain: our cleaning doesn't hurt tokenizer quality, and arguably preserves more information density per training token.
+1. **SomaliWeb-v1 matches HPLT-raw fertility at a smaller training set (~43% smaller on approx. tokens; originally stated as 30% from the incorrect 350M figure).** The 40.2% gain vs cl100k_base therefore comes from Somali-specific tokenizer training, not from filtering. The tokenizer trained on our cleaned + filtered corpus achieves 1.538 tokens/word, vs HPLT-raw's 1.537 on a 40% larger training corpus. Data-efficiency gain: our cleaning doesn't hurt tokenizer quality, and arguably preserves more information density per training token.
 
 2. **SomaliWeb-v1 is 40.2% more token-efficient than GPT-4's `cl100k_base`** on Somali text. Same 1,012 sentences → GPT-4 tokenizer emits 60,010 tokens, ours emits 35,867. For an LLM inference pricing context, GPT-4 on Somali is paying ~1.67× token overhead vs what a Somali-trained tokenizer would use.
 

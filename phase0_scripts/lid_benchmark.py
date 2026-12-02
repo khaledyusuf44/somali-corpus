@@ -28,7 +28,11 @@ from pathlib import Path
 os.environ["FASTTEXT_LOAD_NO_WARN"] = "1"
 
 ROOT = Path(__file__).resolve().parent.parent
-TEST_SET = ROOT.parent / "language-id-practice/data/multilingual_samples.csv"
+# The 200-row test set now ships with this repo (benchmarks/lid/).
+# The old sibling-repo path is kept only as a fallback for the original run.
+_IN_REPO_TEST_SET = ROOT / "benchmarks/lid/multilingual_samples.csv"
+_LEGACY_TEST_SET = ROOT.parent / "language-id-practice/data/multilingual_samples.csv"
+TEST_SET = _IN_REPO_TEST_SET if _IN_REPO_TEST_SET.exists() else _LEGACY_TEST_SET
 MODELS_DIR = ROOT / "models"
 REPORT_OUT = ROOT / "reports/lid_comparison.md"
 
